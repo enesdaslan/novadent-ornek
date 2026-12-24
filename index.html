@@ -1,206 +1,1109 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NovaDent | Ağız ve Diş Sağlığı Polikliniği</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MİNE — Estetik &amp; Mikroskobik Diş Hekimliği</title>
+  <meta name="description" content="Mikroskobik hassasiyet, 0.3 mm porselen lamina ve dijital planlama odaklı butik diş hekimliği kliniği." />
+
+  <!-- Google Fonts: Gloock (Başlık) & Familjen Grotesk (Gövde) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Gloock&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Gloock"', 'Georgia', 'serif'],
+            sans: ['"Familjen Grotesk"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            optic: {
+              bg: 'var(--optic-bg)',
+              fg: 'var(--optic-fg)',
+              muted: 'var(--optic-muted)',
+              line: 'var(--optic-line)',
+              surface: 'var(--optic-surface)',
+              brass: '#C29B59',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
     :root {
-      --primary: #0d9488;
-      --primary-dark: #0f766e;
-      --primary-light: #f0fdfa;
-      --dark: #0f172a;
-      --slate: #475569;
-      --light-bg: #f8fafc;
-      --white: #ffffff;
+      --optic-bg: #F5F2EB;
+      --optic-fg: #1A1918;
+      --optic-muted: rgba(26, 25, 24, 0.66);
+      --optic-line: rgba(26, 25, 24, 0.20);
+      --optic-surface: rgba(26, 25, 24, 0.04);
+      --optic-brass: #C29B59;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-    body { background-color: var(--white); color: var(--dark); line-height: 1.6; }
+    html {
+      font-size: 16px;
+      background-color: var(--optic-bg);
+      color: var(--optic-fg);
+    }
 
-    /* Navbar */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid #e2e8f0;
-      padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center;
+    body {
+      font-family: 'Familjen Grotesk', system-ui, sans-serif;
+      background-color: var(--optic-bg);
+      color: var(--optic-fg);
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-    .logo { font-size: 1.4rem; font-weight: 800; color: var(--dark); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
-    .logo span { color: var(--primary); }
-    .nav-links { display: flex; gap: 2rem; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--slate); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--primary); }
-    .btn-nav { background: var(--primary); color: var(--white) !important; padding: 0.65rem 1.3rem; border-radius: 8px; font-weight: 600 !important; }
-    .btn-nav:hover { background: var(--primary-dark); }
 
-    /* Hero */
-    .hero {
-      padding: 5.5rem 5% 4.5rem;
-      background: linear-gradient(135deg, var(--primary-light) 0%, #ffffff 65%);
-      text-align: center;
+    /* Çok ince porselen / kağıt dokusu */
+    .porcelain-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    .badge {
-      display: inline-block; background: #ccfbf1; color: var(--primary-dark);
-      padding: 0.4rem 1rem; border-radius: 99px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem;
-    }
-    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.15; max-width: 820px; margin: 0 auto 1.25rem; letter-spacing: -0.02em; }
-    .hero p { font-size: 1.125rem; color: var(--slate); max-width: 620px; margin: 0 auto 2.25rem; }
-    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--primary); color: var(--white); padding: 0.95rem 2rem;
-      border-radius: 10px; text-decoration: none; font-weight: 600; transition: all 0.2s;
-      box-shadow: 0 10px 20px -10px rgba(13, 148, 136, 0.6);
-    }
-    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
-    .btn-secondary {
-      background: var(--white); color: var(--dark); padding: 0.95rem 2rem;
-      border-radius: 10px; text-decoration: none; font-weight: 600; border: 1px solid #cbd5e1; transition: all 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* İstatistik Bandı */
-    .stats {
-      max-width: 1050px; margin: -2rem auto 4rem; padding: 2rem;
-      background: var(--white); border-radius: 16px;
-      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
-      border: 1px solid #f1f5f9;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; text-align: center;
+    /* Anıtsal Gloock Başlıklar — Gövdenin en az 5 katı */
+    .display-hero {
+      font-family: 'Gloock', Georgia, serif;
+      font-size: clamp(4.75rem, 13vw, 11.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.025em;
+      font-weight: 400;
     }
-    .stat-item h3 { font-size: 2rem; font-weight: 800; color: var(--primary); }
-    .stat-item p { font-size: 0.9rem; color: var(--slate); font-weight: 500; }
 
-    /* Bölümler */
-    section { padding: 4.5rem 5%; max-width: 1150px; margin: 0 auto; }
-    .section-header { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
-    .section-header h2 { font-size: 2.1rem; font-weight: 800; margin-bottom: 0.75rem; }
-    .section-header p { color: var(--slate); }
-
-    /* Tedaviler Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.75rem; }
-    .card {
-      background: var(--white); padding: 2rem; border-radius: 16px;
-      border: 1px solid #e2e8f0; transition: all 0.25s;
+    .display-chapter {
+      font-family: 'Gloock', Georgia, serif;
+      font-size: clamp(4rem, 9.2vw, 8rem);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      font-weight: 400;
     }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px -10px rgba(15, 23, 42, 0.08); border-color: #99f6e4; }
-    .icon-box {
-      width: 48px; height: 48px; background: var(--primary-light); color: var(--primary);
-      border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; font-size: 1.4rem;
+
+    .display-sub {
+      font-family: 'Gloock', Georgia, serif;
+      font-size: clamp(2rem, 3.4vw, 3.1rem);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      font-weight: 400;
     }
-    .card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
-    .card p { color: var(--slate); font-size: 0.95rem; }
 
-    /* Yorumlar */
-    .testimonials-bg { background: var(--light-bg); max-width: 100%; }
-    .testimonials-inner { max-width: 1150px; margin: 0 auto; }
-    .review-card { background: var(--white); padding: 2rem; border-radius: 16px; border: 1px solid #e2e8f0; }
-    .stars { color: #f59e0b; margin-bottom: 0.75rem; letter-spacing: 2px; }
-    .review-text { color: var(--slate); font-size: 0.95rem; margin-bottom: 1.25rem; font-style: italic; }
-    .reviewer { font-weight: 700; font-size: 0.95rem; }
-
-    /* İletişim / Randevu Bandı */
-    .cta-box {
-      background: var(--dark); color: var(--white); border-radius: 20px;
-      padding: 4rem 2rem; text-align: center; margin: 2rem auto 4rem;
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
     }
-    .cta-box h2 { font-size: 2rem; margin-bottom: 1rem; }
-    .cta-box p { color: #cbd5e1; max-width: 550px; margin: 0 auto 2rem; }
 
-    /* Footer */
-    footer { border-top: 1px solid #e2e8f0; padding: 2.5rem 5%; text-align: center; color: var(--slate); font-size: 0.9rem; }
-
-    /* Sabit WhatsApp Butonu */
-    .whatsapp-float {
-      position: fixed; bottom: 24px; right: 24px; z-index: 999;
-      background: #25d366; color: white; padding: 0.85rem 1.35rem;
-      border-radius: 99px; text-decoration: none; font-weight: 700; font-size: 0.95rem;
-      display: flex; align-items: center; gap: 0.5rem;
-      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); transition: transform 0.2s;
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
-    .whatsapp-float:hover { transform: scale(1.05); }
 
-    @media (max-width: 768px) {
-      .nav-links a:not(.btn-nav) { display: none; }
-      .stats { margin-top: 1rem; }
+    /* Keskin köşeli editoryal fotoğraflar */
+    .editorial-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    .editorial-figure:hover .editorial-photo {
+      transform: scale(1.03);
+    }
+
+    /* Alt çizgili form alanları */
+    .optic-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--optic-line);
+      color: var(--optic-fg);
+      padding: 0.85rem 0;
+      font-family: 'Familjen Grotesk', sans-serif;
+      font-size: 1rem;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .optic-input:focus {
+      border-bottom-color: var(--optic-brass);
+    }
+
+    .optic-input::placeholder {
+      color: var(--optic-muted);
+      opacity: 0.7;
+    }
+
+    select.optic-input option {
+      background-color: #141515;
+      color: #F5F2EB;
+    }
+
+    .brass-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brass-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--optic-brass);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brass-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .brass-pip {
+      width: 6px;
+      height: 6px;
+      background-color: #C29B59;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(130, 125, 118, 0.35); }
   </style>
 </head>
-<body>
 
-  <nav>
-    <a href="#" class="logo">Nova<span>Dent</span></a>
-    <div class="nav-links">
-      <a href="#tedaviler">Tedavilerimiz</a>
-      <a href="#yorumlar">Hasta Yorumları</a>
-      <a href="#iletisim">İletişim</a>
-      <a href="tel:+905000000000" class="btn-nav">Hemen Ara</a>
+<body class="selection:bg-[#C29B59] selection:text-[#141515]">
+
+  <div class="porcelain-grain" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       SAĞ KENAR MİKROSKOP BÜYÜTME ÖLÇEĞİ (1× -> 25×)
+       ====================================================================== -->
+  <aside
+    aria-label="Mikroskop büyütme göstergesi"
+    class="fixed top-0 right-0 bottom-0 z-30 w-10 sm:w-14 lg:w-16 border-l border-optic-line flex flex-col justify-between items-center py-5 select-none pointer-events-none"
+    style="background-color: color-mix(in srgb, var(--optic-bg) 84%, transparent);"
+  >
+    <div class="flex flex-col items-center gap-1 pt-12 sm:pt-14">
+      <span class="brass-pip" aria-hidden="true"></span>
+      <span id="optic-mag" class="tabular-nums text-[11px] sm:text-xs font-medium tracking-tight text-optic-fg">1×</span>
     </div>
-  </nav>
 
-  <header class="hero">
-    <span class="badge">Dijital Diş Hekimliği & Estetik Gülüş Tasarımı</span>
-    <h1>Sağlıklı ve Özgüvenli Gülüşler İçin Modern Diş Kliniği</h1>
-    <p>Ağrısız tedavi protokolleri, 3D dijital tarama teknolojisi ve uzman hekim kadromuzla diş hekimi koltuğundaki deneyiminizi değiştiriyoruz.</p>
-    <div class="hero-actions">
-      <a href="https://wa.me/905000000000?text=Merhaba,%20muayene%20randevusu%20almak%20istiyorum." target="_blank" class="btn-primary">WhatsApp'tan Randevu Al</a>
-      <a href="#tedaviler" class="btn-secondary">Tedavileri İncele</a>
+    <div class="relative flex-1 w-full my-5 flex justify-center">
+      <div class="relative w-px h-full bg-optic-line">
+        <div id="optic-fill" class="absolute top-0 left-0 w-px bg-[#C29B59]" style="height: 0%;"></div>
+        <div id="optic-marker" class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-[2px] bg-[#C29B59]" style="top: 0%;"></div>
+
+        <!-- Optik eşikler -->
+        <span class="hidden sm:block absolute left-1.5 text-[9px] tabular-nums text-optic-muted -translate-y-1/2" style="top: 32%;">8×</span>
+        <span class="hidden sm:block absolute left-1.5 text-[9px] tabular-nums text-optic-muted -translate-y-1/2" style="top: 66%;">16×</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center gap-2 pb-1">
+      <span id="optic-stage" class="writing-vertical text-[10px] tracking-[0.22em] uppercase text-optic-muted">İLK BAKIŞ</span>
+      <span class="tabular-nums text-[10px] text-optic-muted">25×</span>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       ÜST GEZİNTİ ÇUBUĞU
+       ====================================================================== -->
+  <header
+    class="fixed top-0 left-0 right-10 sm:right-14 lg:right-16 z-30 border-b border-optic-line transition-colors duration-200"
+    style="background-color: color-mix(in srgb, var(--optic-bg) 88%, transparent); backdrop-filter: blur(6px);"
+  >
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 h-14 sm:h-16 flex items-center justify-between">
+      <a href="#ana-sayfa" class="flex items-baseline gap-3">
+        <span class="font-display text-xl sm:text-2xl tracking-tight text-optic-fg">MİNE</span>
+        <span class="hidden md:inline text-[11px] uppercase tracking-[0.2em] text-optic-muted">Diş Hekimliği Kliniği</span>
+      </a>
+
+      <nav aria-label="Ana menü" class="hidden md:flex items-center gap-7 lg:gap-9 text-sm">
+        <a href="#ana-sayfa" data-nav="ana-sayfa" class="nav-link flex items-center gap-2 text-optic-fg hover:text-[#C29B59] transition-colors">
+          <span class="nav-dot brass-pip opacity-100"></span>
+          <span>Ana Sayfa</span>
+        </a>
+        <a href="#tedaviler" data-nav="tedaviler" class="nav-link flex items-center gap-2 text-optic-muted hover:text-optic-fg transition-colors">
+          <span class="nav-dot brass-pip opacity-0"></span>
+          <span>Tedaviler</span>
+        </a>
+        <a href="#materyal" data-nav="materyal" class="nav-link flex items-center gap-2 text-optic-muted hover:text-optic-fg transition-colors">
+          <span class="nav-dot brass-pip opacity-0"></span>
+          <span>Materyal &amp; İşler</span>
+        </a>
+        <a href="#yaklasim" data-nav="yaklasim" class="nav-link flex items-center gap-2 text-optic-muted hover:text-optic-fg transition-colors">
+          <span class="nav-dot brass-pip opacity-0"></span>
+          <span>Yaklaşımımız</span>
+        </a>
+        <a href="#iletisim" data-nav="iletisim" class="nav-link flex items-center gap-2 text-optic-muted hover:text-optic-fg transition-colors">
+          <span class="nav-dot brass-pip opacity-0"></span>
+          <span>İletişim</span>
+        </a>
+      </nav>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden text-xs uppercase tracking-[0.2em] text-optic-fg py-2 px-1 flex items-center gap-2"
+      >
+        <span class="brass-pip"></span>
+        <span id="mobile-menu-label">Menü</span>
+      </button>
     </div>
   </header>
 
-  <div class="stats">
-    <div class="stat-item"><h3>12+</h3><p>Yıllık Klinik Deneyim</p></div>
-    <div class="stat-item"><h3>8.500+</h3><p>Mutlu Hasta</p></div>
-    <div class="stat-item"><h3>%99</h3><p>Hasta Memnuniyeti</p></div>
-    <div class="stat-item"><h3>6</h3><p>Uzman Diş Hekimi</p></div>
+  <!-- Mobil Menü -->
+  <div
+    id="mobile-menu"
+    class="fixed inset-0 z-20 hidden flex-col justify-between px-6 pt-24 pb-10 pr-16"
+    style="background-color: var(--optic-bg); color: var(--optic-fg);"
+  >
+    <nav class="flex flex-col gap-5" aria-label="Mobil menü">
+      <a href="#ana-sayfa" class="mobile-nav-link font-display text-5xl leading-none border-b border-optic-line pb-4 flex items-baseline justify-between">
+        <span>Ana Sayfa</span><span class="font-sans text-xs tabular-nums text-optic-muted">1×</span>
+      </a>
+      <a href="#tedaviler" class="mobile-nav-link font-display text-5xl leading-none border-b border-optic-line pb-4 flex items-baseline justify-between">
+        <span>Tedaviler</span><span class="font-sans text-xs tabular-nums text-optic-muted">8×</span>
+      </a>
+      <a href="#materyal" class="mobile-nav-link font-display text-5xl leading-none border-b border-optic-line pb-4 flex items-baseline justify-between">
+        <span>Materyal</span><span class="font-sans text-xs tabular-nums text-optic-muted">14×</span>
+      </a>
+      <a href="#yaklasim" class="mobile-nav-link font-display text-5xl leading-none border-b border-optic-line pb-4 flex items-baseline justify-between">
+        <span>Yaklaşımımız</span><span class="font-sans text-xs tabular-nums text-optic-muted">20×</span>
+      </a>
+      <a href="#iletisim" class="mobile-nav-link font-display text-5xl leading-none pb-2 flex items-baseline justify-between">
+        <span>İletişim</span><span class="font-sans text-xs tabular-nums text-optic-muted">25×</span>
+      </a>
+    </nav>
+    <div class="text-xs text-optic-muted space-y-1 border-t border-optic-line pt-5">
+      <p>Bağdat Caddesi, Suadiye · İstanbul</p>
+      <p>Pazartesi – Cumartesi · 09.30 – 19.00</p>
+    </div>
   </div>
 
-  <section id="tedaviler">
-    <div class="section-header">
-      <h2>Uzmanlık Alanlarımız</h2>
-      <p>Her yaş grubuna özel, uluslararası sterilizasyon standartlarında modern diş tedavileri sunuyoruz.</p>
-    </div>
-    <div class="grid">
-      <div class="card">
-        <div class="icon-box">✦</div>
-        <h3>İmplant Tedavisi</h3>
-        <p>Eksik dişlerinizi doğal diş hissiyatına en yakın, ömür boyu garantili titanyum implantlarla tamamlıyoruz.</p>
-      </div>
-      <div class="card">
-        <div class="icon-box">◈</div>
-        <h3>Gülüş Tasarımı</h3>
-        <p>Yüz hatlarınıza özel dijital planlama ile zirkonyum ve lamina porselen uygulamaları yapıyoruz.</p>
-      </div>
-      <div class="card">
-        <div class="icon-box">✧</div>
-        <h3>Şeffaf Plak (Ortodonti)</h3>
-        <p>Diş teli görünümü olmadan, dışarıdan fark edilmeyen kişiye özel plaklarla çapraşıklıkları düzeltiyoruz.</p>
-      </div>
-      <div class="card">
-        <div class="icon-box">❖</div>
-        <h3>Diş Beyazlatma</h3>
-        <p>Tek seansta, diş minesine zarar vermeyen klinik lazer sistemleriyle 3-4 tona kadar parlaklık sağlıyoruz.</p>
-      </div>
-      <div class="card">
-        <div class="icon-box">✙</div>
-        <h3>Kanal Tedavisi</h3>
-        <p>Dijital kök ucu ölçümü ve döner alet sistemleriyle tek seansta ağrısız endodonti uygulamaları.</p>
-      </div>
-      <div class="card">
-        <div class="icon-box">☺</div>
-        <h3>Çocuk Diş Hekimliği</h3>
-        <p>Çocuklara özel korkusuz yaklaşım ile koruyucu flor uygulamaları ve süt dişi tedavileri.</p>
-      </div>
-    </div>
-  </section>
+  <!-- ======================================================================
+       ANA İÇERİK
+       ====================================================================== -->
+  <main class="pr-10 sm:pr-14 lg:pr-16">
 
-  <section id="yorumlar" class="testimonials-bg">
-    <div class="testimonials-inner">
-      <div class="section-header">
-        <h2>Hastalarımız Ne Diyor?</h2>
-        <p>Google Haritalar üzerinde 4.9 puan ortalamasıyla değerlendirilen gerçek hasta deneyimleri.</p>
+    <!-- 01 / ANA SAYFA (1×) -->
+    <section id="ana-sayfa" data-section="ana-sayfa" class="min-h-screen pt-24 sm:pt-28 lg:pt-32 pb-24 lg:pb-36">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
+
+        <div class="grid grid-cols-12 gap-4 items-end border-b border-optic-line pb-5 mb-8 lg:mb-12 text-xs uppercase tracking-[0.18em] text-optic-muted">
+          <div class="col-span-6 lg:col-span-4 flex items-center gap-2.5">
+            <span class="brass-pip"></span>
+            <span>01 / İlk Bakış · 1×</span>
+          </div>
+          <div class="hidden lg:block lg:col-span-4 text-center">
+            Mikroskobik &amp; Restoratif Hekimlik
+          </div>
+          <div class="col-span-6 lg:col-span-4 text-right">
+            0.3 mm Porselen Hassasiyeti
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-y-8 lg:gap-x-8 items-end mb-14 lg:mb-20">
+          <div class="col-span-12 lg:col-span-8">
+            <h1 class="display-hero text-optic-fg">
+              MİNE<span class="text-[#C29B59] font-normal">.</span><br />
+              <span class="inline-block pl-[0.1em] sm:pl-[0.15em] italic">IŞIK</span>
+            </h1>
+          </div>
+
+          <div class="col-span-12 sm:col-span-9 lg:col-span-4 lg:pb-4 space-y-5">
+            <p class="text-base sm:text-[17px] leading-[1.65] text-optic-fg">
+              Doğal diş dokusunu korumayı merkeze alan, sessiz ve randevulu çalışan bir diş hekimliği kliniği. Acele edilmeyen muayeneler, mikroskop altında yürütülen ince işçilik.
+            </p>
+            <div class="flex flex-wrap items-center gap-x-8 gap-y-3 pt-1 text-sm">
+              <a href="#tedaviler" class="brass-link text-optic-fg font-medium">
+                <span>Klinik protokoller</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#iletisim" class="brass-link text-optic-muted hover:text-optic-fg">
+                <span>Muayene planla</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Asimetrik, Üst Üste Binen Fotoğraf Kompozisyonu -->
+        <div class="grid grid-cols-12 gap-y-8 lg:gap-x-6 items-start">
+          <figure class="editorial-figure col-span-12 md:col-span-7 lg:col-span-6 relative z-10">
+            <div class="overflow-hidden aspect-[4/5] bg-optic-surface">
+              <img
+                src="https://images.pexels.com/photos/3845810/pexels-photo-3845810.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                alt="Gün ışığı alan yalın klinik mimarisi"
+                class="editorial-photo"
+                loading="eager"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x1125/E6E1D6/1A1918?text=Klinik+Mimarisi';"
+              />
+            </div>
+            <figcaption class="mt-3 flex justify-between text-xs text-optic-muted">
+              <span>Şek. 01 — Doğal ışık altında ilk değerlendirme</span>
+              <span class="tabular-nums">1×</span>
+            </figcaption>
+          </figure>
+
+          <div class="col-span-12 md:col-span-5 lg:col-span-6 flex flex-col justify-between">
+            <figure class="editorial-figure w-3/4 sm:w-2/3 lg:w-7/12 ml-auto mb-10 md:mb-16 lg:mt-10 relative z-10">
+              <div class="overflow-hidden aspect-[3/4] bg-optic-surface">
+                <img
+                  src="https://images.pexels.com/photos/3845766/pexels-photo-3845766.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                  alt="Diş hekimliği hassas el aletleri ve optik detay"
+                  class="editorial-photo"
+                  loading="eager"
+                  onerror="this.onerror=null;this.src='https://placehold.co/750x1000/D9D3C7/1A1918?text=Optik+Detay';"
+                />
+              </div>
+              <figcaption class="mt-3 text-xs text-optic-muted leading-relaxed">
+                Şek. 02 — Her işlem, gözün göremediği sınırları açığa çıkaran optik büyütme altında yapılır.
+              </figcaption>
+            </figure>
+
+            <figure class="editorial-figure w-full md:w-[116%] md:-ml-[16%] lg:w-[122%] lg:-ml-[22%] md:-mt-8 relative z-20">
+              <div class="overflow-hidden aspect-[16/10] bg-optic-surface border border-optic-bg/50">
+                <img
+                  src="https://images.pexels.com/photos/6812561/pexels-photo-6812561.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Dijital tarama ve tedavi planlama ekranı"
+                  class="editorial-photo"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1200x750/CFC9BE/1A1918?text=Dijital+Tarama';"
+                />
+              </div>
+              <figcaption class="mt-3 flex justify-between text-xs text-optic-muted">
+                <span>Şek. 03 — 3D ağız içi tarama, ölçü maddesi olmadan</span>
+                <span>Dijital Planlama</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
-      <div class="grid">
-        <div class="review-card">
-          <div class="stars">★★★★★</div>
-          <p class="review-text">"Yıllardır diş hekimi korkum vardı ama implant sürecim o kadar konforlu ve ağrısız geçti ki keşke daha önce gelseydim dedim. Klinik tertemiz."</p>
-          <div class="reviewer">Selin K. —
+    </section>
+
+    <!-- 02 / TEDAVİLER (8×) -->
+    <section id="tedaviler" data-section="tedaviler" class="py-24 lg:py-36 border-t border-optic-line">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
+
+        <div class="grid grid-cols-12 gap-y-8 lg:gap-x-8 items-start mb-16 lg:mb-24">
+          <div class="col-span-12 lg:col-span-4 space-y-4 lg:pt-3">
+            <div class="flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] text-optic-muted">
+              <span class="brass-pip"></span>
+              <span>02 / Klinik Protokoller · 8×</span>
+            </div>
+            <p class="text-base leading-[1.68] text-optic-fg max-w-sm">
+              Gereksiz aşındırmadan kaçınan, dişin doğal biyomekaniğini ve ışık geçirgenliğini esas alan dört temel çalışma alanı.
+            </p>
+          </div>
+
+          <div class="col-span-12 lg:col-span-8 lg:text-right">
+            <h2 class="display-chapter text-optic-fg">
+              Klinik<br />
+              <span class="italic font-normal">Tedaviler</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-y-14 lg:gap-x-10 items-start">
+          <div class="col-span-12 lg:col-span-7 border-t border-optic-line">
+
+            <!-- Protokol 01 -->
+            <article class="reveal-node py-8 sm:py-9 border-b border-optic-line grid grid-cols-12 gap-y-4 sm:gap-x-6 items-baseline">
+              <div class="col-span-12 sm:col-span-2 text-xs uppercase tracking-[0.18em] text-optic-muted tabular-nums">
+                Protokol 01
+              </div>
+              <div class="col-span-12 sm:col-span-10 space-y-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="display-sub text-optic-fg">Porselen Lamina</h3>
+                  <span class="text-xs uppercase tracking-[0.16em] text-optic-muted">0.3 mm · Minimal Müdahale</span>
+                </div>
+                <p class="text-base leading-relaxed text-optic-fg/90 max-w-xl">
+                  Dişin yalnızca ön yüzeyinde, çoğu vakada mine sınırından çıkmadan uygulanan el yapımı feldspatik porselen yapraklar. Yapay beyazlık yerine doğal mine şeffaflığı hedeflenir.
+                </p>
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-4 text-sm">
+                  <span class="text-optic-muted">2 seans · Ağız içi prova (mock-up) dahil</span>
+                  <button type="button" data-book-topic="Porselen Lamina (0.3 mm)" class="book-trigger brass-link text-optic-fg font-medium cursor-pointer">
+                    <span>Ön muayene iste</span><span class="text-[#C29B59]">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Protokol 02 -->
+            <article class="reveal-node py-8 sm:py-9 border-b border-optic-line grid grid-cols-12 gap-y-4 sm:gap-x-6 items-baseline">
+              <div class="col-span-12 sm:col-span-2 text-xs uppercase tracking-[0.18em] text-optic-muted tabular-nums">
+                Protokol 02
+              </div>
+              <div class="col-span-12 sm:col-span-10 space-y-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="display-sub text-optic-fg">Mikroskobik Endodonti</h3>
+                  <span class="text-xs uppercase tracking-[0.16em] text-optic-muted">25× Optik Büyütme</span>
+                </div>
+                <p class="text-base leading-relaxed text-optic-fg/90 max-w-xl">
+                  Çekim kararı verilmiş dişleri kurtarmak için dental mikroskop altında yürütülen hassas kanal tedavisi ve yenileme protokolleri.
+                </p>
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-4 text-sm">
+                  <span class="text-optic-muted">Tek seans · Rubber-dam izolasyonu</span>
+                  <button type="button" data-book-topic="Mikroskobik Endodonti" class="book-trigger brass-link text-optic-fg font-medium cursor-pointer">
+                    <span>Ön muayene iste</span><span class="text-[#C29B59]">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Protokol 03 -->
+            <article class="reveal-node py-8 sm:py-9 border-b border-optic-line grid grid-cols-12 gap-y-4 sm:gap-x-6 items-baseline">
+              <div class="col-span-12 sm:col-span-2 text-xs uppercase tracking-[0.18em] text-optic-muted tabular-nums">
+                Protokol 03
+              </div>
+              <div class="col-span-12 sm:col-span-10 space-y-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="display-sub text-optic-fg">Kılavuzlu İmplantoloji</h3>
+                  <span class="text-xs uppercase tracking-[0.16em] text-optic-muted">3D Tomografi Planlı</span>
+                </div>
+                <p class="text-base leading-relaxed text-optic-fg/90 max-w-xl">
+                  Cerrahi öncesi 3D kemik haritalaması ile üretilen kişiye özel rehber plaklar sayesinde dikişsiz, öngörülebilir ve düşük travmalı implant yerleşimi.
+                </p>
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-4 text-sm">
+                  <span class="text-optic-muted">İsviçre titanyum ve zirkonya seçenekleri</span>
+                  <button type="button" data-book-topic="Kılavuzlu İmplantoloji" class="book-trigger brass-link text-optic-fg font-medium cursor-pointer">
+                    <span>Ön muayene iste</span><span class="text-[#C29B59]">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Protokol 04 -->
+            <article class="reveal-node py-8 sm:py-9 border-b border-optic-line grid grid-cols-12 gap-y-4 sm:gap-x-6 items-baseline">
+              <div class="col-span-12 sm:col-span-2 text-xs uppercase tracking-[0.18em] text-optic-muted tabular-nums">
+                Protokol 04
+              </div>
+              <div class="col-span-12 sm:col-span-10 space-y-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="display-sub text-optic-fg">Şeffaf Plak Ortodontisi</h3>
+                  <span class="text-xs uppercase tracking-[0.16em] text-optic-muted">Dijital Hareket Analizi</span>
+                </div>
+                <p class="text-base leading-relaxed text-optic-fg/90 max-w-xl">
+                  Dişleri aşındırmak yerine kendi doğal konumlarına taşıyan, dışarıdan fark edilmeyen çıkarılabilir ortodontik plaklar.
+                </p>
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-4 text-sm">
+                  <span class="text-optic-muted">6 haftada bir kısa kontrol randevuları</span>
+                  <button type="button" data-book-topic="Şeffaf Plak Ortodontisi" class="book-trigger brass-link text-optic-fg font-medium cursor-pointer">
+                    <span>Ön muayene iste</span><span class="text-[#C29B59]">→</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Sağ Fotoğraf Çifti -->
+          <div class="col-span-12 lg:col-span-5 lg:pt-8 relative">
+            <figure class="editorial-figure w-11/12 sm:w-4/5 lg:w-full ml-auto relative z-10">
+              <div class="overflow-hidden aspect-[4/5] bg-optic-surface">
+                <img
+                  src="https://images.pexels.com/photos/3845741/pexels-photo-3845741.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Klinik tedavi odası ve ışık dengesi"
+                  class="editorial-photo"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://placehold.co/900x1125/C8C2B8/1A1918?text=Tedavi+Odasi';"
+                />
+              </div>
+              <figcaption class="mt-2.5 text-xs text-optic-muted">
+                Şek. 04 — Gürültüsüz, tek hasta kabul edilen tedavi süiti.
+              </figcaption>
+            </figure>
+
+            <figure class="editorial-figure w-3/4 sm:w-2/3 lg:w-4/5 -mt-12 sm:-mt-20 lg:-ml-12 relative z-20">
+              <div class="overflow-hidden aspect-[4/3] bg-optic-surface border border-optic-bg/50">
+                <img
+                  src="https://images.pexels.com/photos/3845806/pexels-photo-3845806.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                  alt="Seramik renk skalası ve doku eşleştirme"
+                  class="editorial-photo"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1000x750/B5AFA5/1A1918?text=Renk+Skalasi';"
+                />
+              </div>
+              <figcaption class="mt-2.5 text-xs text-optic-muted">
+                Şek. 05 — Doğal gün ışığında mine tonu ve opalesans eşleştirme.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / MATERYAL & İŞLER (14×) -->
+    <section id="materyal" data-section="materyal" class="py-24 lg:py-40 border-t border-optic-line">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
+
+        <div class="grid grid-cols-12 gap-y-8 items-end mb-16 lg:mb-24">
+          <div class="col-span-12 lg:col-span-7">
+            <div class="flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] text-optic-muted mb-5">
+              <span class="brass-pip"></span>
+              <span>03 / Materyal &amp; İşler · 14×</span>
+            </div>
+            <h2 class="display-chapter text-optic-fg">Materyal</h2>
+          </div>
+
+          <div class="col-span-12 lg:col-span-5 flex flex-col lg:items-end gap-5">
+            <p class="text-base leading-relaxed text-optic-fg max-w-md lg:text-right">
+              Klinikte kullandığımız seramik, titanyum ve dijital planlama levhaları. Detaylı teknik bilgi için levhalara tıklayabilirsiniz.
+            </p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm" role="tablist">
+              <button type="button" data-filter="tumu" class="work-filter flex items-center gap-2 text-optic-fg font-medium cursor-pointer">
+                <span class="filter-dot brass-pip opacity-100"></span><span>Tümü</span>
+              </button>
+              <button type="button" data-filter="estetik" class="work-filter flex items-center gap-2 text-optic-muted hover:text-optic-fg cursor-pointer">
+                <span class="filter-dot brass-pip opacity-0"></span><span>Estetik</span>
+              </button>
+              <button type="button" data-filter="cerrahi" class="work-filter flex items-center gap-2 text-optic-muted hover:text-optic-fg cursor-pointer">
+                <span class="filter-dot brass-pip opacity-0"></span><span>Cerrahi</span>
+              </button>
+              <button type="button" data-filter="dijital" class="work-filter flex items-center gap-2 text-optic-muted hover:text-optic-fg cursor-pointer">
+                <span class="filter-dot brass-pip opacity-0"></span><span>Dijital</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-y-14 md:gap-x-6 items-start">
+          <!-- Levha I -->
+          <article data-category="estetik" data-work-id="0" class="work-item reveal-node col-span-12 md:col-span-6 lg:col-span-5 relative z-10 cursor-pointer group">
+            <figure class="editorial-figure">
+              <div class="overflow-hidden aspect-[4/5] bg-optic-surface">
+                <img src="https://images.pexels.com/photos/3845625/pexels-photo-3845625.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="El yapımı feldspatik porselen katmanlama" class="editorial-photo" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x1000/4A4E4D/F5F2EB?text=Levha+I';" />
+              </div>
+              <figcaption class="mt-3.5 flex items-baseline justify-between gap-4 border-t border-optic-line pt-2.5">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.18em] text-optic-muted block">Levha I · Estetik</span>
+                  <h3 class="font-display text-2xl sm:text-3xl text-optic-fg group-hover:underline decoration-[#C29B59] underline-offset-4">Feldspatik Porselen</h3>
+                </div>
+                <span class="text-xs tabular-nums text-optic-muted shrink-0">0.3 mm</span>
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- Levha II -->
+          <article data-category="dijital" data-work-id="1" class="work-item reveal-node col-span-10 col-start-3 md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-8 md:mt-20 relative z-20 cursor-pointer group">
+            <figure class="editorial-figure">
+              <div class="overflow-hidden aspect-square bg-optic-surface">
+                <img src="https://images.pexels.com/photos/6812521/pexels-photo-6812521.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="3D ağız içi dijital tarama modeli" class="editorial-photo" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x800/3D403F/F5F2EB?text=Levha+II';" />
+              </div>
+              <figcaption class="mt-3.5 flex items-baseline justify-between gap-4 border-t border-optic-line pt-2.5">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.18em] text-optic-muted block">Levha II · Dijital</span>
+                  <h3 class="font-display text-2xl text-optic-fg group-hover:underline decoration-[#C29B59] underline-offset-4">Ağız İçi Prova (Mock-up)</h3>
+                </div>
+                <span class="text-xs tabular-nums text-optic-muted shrink-0">20 μm</span>
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- Levha III -->
+          <article data-category="cerrahi" data-work-id="2" class="work-item reveal-node col-span-12 md:col-span-7 md:col-start-4 lg:col-span-6 lg:col-start-3 md:-mt-16 lg:-mt-24 relative z-20 cursor-pointer group">
+            <figure class="editorial-figure">
+              <div class="overflow-hidden aspect-[16/10] bg-optic-surface border border-optic-bg/30">
+                <img src="https://images.pexels.com/photos/3845729/pexels-photo-3845729.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Cerrahi kılavuz plak ve implant planlaması" class="editorial-photo" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/1120x700/2C2F2E/F5F2EB?text=Levha+III';" />
+              </div>
+              <figcaption class="mt-3.5 flex items-baseline justify-between gap-4 border-t border-optic-line pt-2.5">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.18em] text-optic-muted block">Levha III · Cerrahi</span>
+                  <h3 class="font-display text-2xl sm:text-3xl text-optic-fg group-hover:underline decoration-[#C29B59] underline-offset-4">Kılavuzlu Cerrahi Plağı</h3>
+                </div>
+                <span class="text-xs tabular-nums text-optic-muted shrink-0">3D CBCT</span>
+              </figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / YAKLAŞIMIMIZ (20×) -->
+    <section id="yaklasim" data-section="yaklasim" class="py-24 lg:py-40 border-t border-optic-line">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
+
+        <div class="grid grid-cols-12 gap-y-8 items-end mb-16 lg:mb-24">
+          <div class="col-span-12 lg:col-span-9">
+            <div class="flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] text-optic-muted mb-5">
+              <span class="brass-pip"></span>
+              <span>04 / Yaklaşımımız · 20×</span>
+            </div>
+            <h2 class="display-chapter text-optic-fg">Yaklaşım</h2>
+          </div>
+          <div class="col-span-12 lg:col-span-3 text-xs uppercase tracking-[0.18em] text-optic-muted lg:text-right pb-2">
+            Suadiye · İstanbul
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-y-12 lg:gap-x-10 items-start">
+          <div class="col-span-12 lg:col-span-6 space-y-8">
+            <p class="font-display text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.12] text-optic-fg">
+              “En iyi restorasyon, üzerine ışık vurduğunda varlığı fark edilmeyendir.”
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-base leading-[1.7] text-optic-fg/90 pt-2">
+              <p>
+                MİNE, kalabalık bekleme salonları ve peş peşe sıkıştırılmış on beş dakikalık randevulara karşı kuruldu. Aynı anda yalnızca tek bir hastaya odaklanılan, sessiz ve zamana yayılan bir klinik düzeni benimsiyoruz.
+              </p>
+              <p>
+                Her yüzün kendine özgü bir oranı ve her dişin kendi ışık kırılımı vardır. Şablon gülüşler üretmek yerine, mevcut dokuyu en üst düzeyde koruyan biyomimetik çözümler planlıyoruz.
+              </p>
+            </div>
+
+            <!-- Gerçek Klinik Optik Ölçeği (Uydurma istatistik yok) -->
+            <div class="pt-8 border-t border-optic-line">
+              <p class="text-xs uppercase tracking-[0.2em] text-optic-muted mb-5">Klinik Optik Ölçeği</p>
+              <dl class="divide-y divide-optic-line text-sm">
+                <div class="py-3.5 grid grid-cols-12 gap-2 items-baseline">
+                  <dt class="col-span-3 tabular-nums font-medium text-optic-fg">1×</dt>
+                  <dd class="col-span-4 text-optic-fg">İlk Bakış</dd>
+                  <dd class="col-span-5 text-optic-muted text-right">Yüz oranı ve dudak dinamiği</dd>
+                </div>
+                <div class="py-3.5 grid grid-cols-12 gap-2 items-baseline">
+                  <dt class="col-span-3 tabular-nums font-medium text-optic-fg">8×</dt>
+                  <dd class="col-span-4 text-optic-fg">Dijital Tarama</dd>
+                  <dd class="col-span-5 text-optic-muted text-right">20 mikron hassasiyetli 3D model</dd>
+                </div>
+                <div class="py-3.5 grid grid-cols-12 gap-2 items-baseline">
+                  <dt class="col-span-3 tabular-nums font-medium text-optic-fg">16×</dt>
+                  <dd class="col-span-4 text-optic-fg">Mine Sınırı</dd>
+                  <dd class="col-span-5 text-optic-muted text-right">Minimal aşındırma ve kenar uyumu</dd>
+                </div>
+                <div class="py-3.5 grid grid-cols-12 gap-2 items-baseline">
+                  <dt class="col-span-3 tabular-nums font-medium text-optic-fg flex items-center gap-2">
+                    <span class="brass-pip"></span><span>25×</span>
+                  </dt>
+                  <dd class="col-span-4 text-optic-fg">Dental Mikroskop</dd>
+                  <dd class="col-span-5 text-optic-muted text-right">Kök kanalı ve porselen oturumu</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="col-span-12 lg:col-span-5 lg:col-start-8">
+            <figure class="editorial-figure w-full relative z-10">
+              <div class="overflow-hidden aspect-[4/5] bg-optic-surface">
+                <img src="https://images.pexels.com/photos/3845761/pexels-photo-3845761.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Klinik çalışma alanı" class="editorial-photo" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x1000/242625/F5F2EB?text=Klinik';" />
+              </div>
+            </figure>
+            <div class="pt-4 text-xs leading-relaxed text-optic-muted">
+              Kurucu Hekim<br />
+              <span class="text-optic-fg font-medium">Dt. Selin Karadağ</span> · Protetik Diş Tedavisi
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / İLETİŞİM (25× — KOYU KLİNİK SİYAHI) -->
+    <section id="iletisim" data-section="iletisim" class="pt-24 lg:pt-40 pb-16 border-t border-optic-line">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
+
+        <div class="grid grid-cols-12 gap-y-6 items-end mb-16 lg:mb-24">
+          <div class="col-span-12 lg:col-span-8">
+            <div class="flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] text-optic-muted mb-5">
+              <span class="brass-pip"></span>
+              <span>05 / İletişim · 25×</span>
+            </div>
+            <h2 class="display-chapter text-optic-fg">İletişim</h2>
+          </div>
+          <div class="col-span-12 lg:col-span-4 lg:text-right pb-2">
+            <p class="text-base text-optic-muted">
+              Muayene ve tedavi planlaması yalnızca önceden belirlenen randevularla yapılır.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-y-16 lg:gap-x-12 items-start">
+          <div class="col-span-12 lg:col-span-5 space-y-10">
+            <div class="space-y-6 border-t border-optic-line pt-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] text-optic-muted mb-2">Adres</p>
+                <p class="text-lg leading-snug text-optic-fg">
+                  Bağdat Caddesi, No: 412 Kat: 3<br />
+                  Suadiye / Kadıköy, İstanbul
+                </p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] text-optic-muted mb-2">Kabul Saatleri</p>
+                <p class="text-base text-optic-fg">Pazartesi – Cumartesi · 09.30 – 19.00</p>
+                <p class="text-sm text-optic-muted mt-1">Pazar günleri klinik kapalıdır.</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] text-optic-muted mb-2">Doğrudan Ulaşım</p>
+                <p class="text-base text-optic-fg tabular-nums">+90 (216) 360 14 28</p>
+                <a href="mailto:randevu@mineklinik.com" class="brass-link text-base text-optic-fg mt-1">randevu@mineklinik.com</a>
+              </div>
+            </div>
+
+            <div class="pt-2 space-y-3">
+              <p class="text-xs uppercase tracking-[0.18em] text-optic-muted">Hızlı İletişim</p>
+              <a
+                href="https://wa.me/905320000000?text=Merhaba%20M%C4%B0NE%2C%20muayene%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex items-center justify-between gap-6 w-full sm:w-auto min-w-[280px] border border-optic-fg px-6 py-4 text-sm uppercase tracking-[0.16em] text-optic-fg hover:border-[#C29B59] hover:bg-[#C29B59] hover:text-[#141515] transition-colors duration-200"
+              >
+                <span class="flex items-center gap-3">
+                  <span class="w-2 h-2 bg-[#C29B59] group-hover:bg-[#141515] transition-colors"></span>
+                  <span>WhatsApp ile Yaz</span>
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Randevu Formu -->
+          <div class="col-span-12 lg:col-span-6 lg:col-start-7 border-t border-optic-line pt-6">
+            <div class="flex items-baseline justify-between mb-8">
+              <h3 class="display-sub text-optic-fg">Randevu Formu</h3>
+              <span class="text-xs uppercase tracking-[0.18em] text-optic-muted">Aynı Gün Dönüş</span>
+            </div>
+
+            <form id="appointment-form" novalidate class="space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <label for="f-name" class="block text-xs uppercase tracking-[0.18em] text-optic-muted mb-1">Adınız Soyadınız *</label>
+                  <input id="f-name" type="text" required placeholder="Örn. Zeynep Kaya" class="optic-input" />
+                </div>
+                <div>
+                  <label for="f-contact" class="block text-xs uppercase tracking-[0.18em] text-optic-muted mb-1">Telefon veya E-posta *</label>
+                  <input id="f-contact" type="text" required placeholder="05XX XXX XX XX" class="optic-input" />
+                </div>
+              </div>
+
+              <div>
+                <label for="f-topic" class="block text-xs uppercase tracking-[0.18em] text-optic-muted mb-1">Konu *</label>
+                <select id="f-topic" class="optic-input cursor-pointer">
+                  <option value="Porselen Lamina (0.3 mm)">Porselen Lamina (0.3 mm)</option>
+                  <option value="Mikroskobik Endodonti">Mikroskobik Endodonti</option>
+                  <option value="Kılavuzlu İmplantoloji">Kılavuzlu İmplantoloji</option>
+                  <option value="Şeffaf Plak Ortodontisi">Şeffaf Plak Ortodontisi</option>
+                  <option value="Genel Muayene & 3D Tarama">Genel Muayene &amp; 3D Tarama</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="f-date" class="block text-xs uppercase tracking-[0.18em] text-optic-muted mb-1">Tercih Edilen Tarih</label>
+                <input id="f-date" type="date" class="optic-input" />
+              </div>
+
+              <div>
+                <label for="f-note" class="block text-xs uppercase tracking-[0.18em] text-optic-muted mb-1">Notunuz</label>
+                <textarea id="f-note" rows="3" placeholder="Varsa mevcut röntgeniniz veya özellikle sormak istedikleriniz..." class="optic-input resize-none"></textarea>
+              </div>
+
+              <p id="form-error" class="hidden text-sm text-[#C29B59]" role="alert"></p>
+
+              <div class="pt-2">
+                <button type="submit" class="border border-optic-fg px-8 py-4 text-sm uppercase tracking-[0.18em] text-optic-fg hover:border-[#C29B59] hover:bg-[#C29B59] hover:text-[#141515] transition-colors duration-200 cursor-pointer">
+                  Randevu İsteği Gönder
+                </button>
+              </div>
+            </form>
+
+            <div id="form-success" class="hidden border border-optic-line p-6 sm:p-8 space-y-5 mt-4">
+              <div class="flex items-center gap-2.5 text-xs uppercase tracking-[0.18em] text-[#C29B59]">
+                <span class="brass-pip"></span><span>İsteğiniz Alındı</span>
+              </div>
+              <h4 class="font-display text-3xl text-optic-fg">Teşekkürler, <span id="success-name"></span>.</h4>
+              <p id="success-summary" class="text-sm leading-relaxed text-optic-muted"></p>
+              <div class="pt-2 flex flex-wrap gap-4 items-center">
+                <a id="success-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="border border-[#C29B59] px-5 py-3 text-xs uppercase tracking-[0.16em] text-optic-fg hover:bg-[#C29B59] hover:text-[#141515] transition-colors">
+                  Özeti WhatsApp’tan İlet ↗
+                </a>
+                <button type="button" id="form-reset-btn" class="text-xs uppercase tracking-[0.16em] text-optic-muted hover:text-optic-fg underline underline-offset-4 cursor-pointer">
+                  Yeni form doldur
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="mt-24 lg:mt-32 pt-8 border-t border-optic-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-optic-muted">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+            <span class="font-display text-base text-optic-fg">MİNE</span>
+            <span>Suadiye, İstanbul</span>
+            <span class="tabular-nums">1× — 25×</span>
+          </div>
+          <a href="#ana-sayfa" class="brass-link text-optic-fg">
+            <span>Başa dön (1×)</span><span aria-hidden="true">↑</span>
+          </a>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EDİTORYAL LEVHA İNCELEME PANELİ -->
+  <div id="work-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8" style="background-color: rgba(14, 15, 15, 0.85);" role="dialog" aria-modal="true">
+    <div class="w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-optic-line grid grid-cols-1 md:grid-cols-12" style="background-color: #141515; color: #F5F2EB;">
+      <div class="md:col-span-6 bg-[#0E0F0F]">
+        <img id="modal-img" src="" alt="" class="w-full h-full max-h-[52vh] md:max-h-none object-cover" />
+      </div>
+      <div class="md:col-span-6 p-6 sm:p-9 flex flex-col justify-between gap-8">
+        <div class="space-y-5">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+            <span id="modal-plate" class="text-[11px] uppercase tracking-[0.2em] text-[#F5F2EB]/65"></span>
+            <button type="button" id="modal-close" class="text-xs uppercase tracking-[0.18em] text-[#F5F2EB]/80 hover:text-[#C29B59] cursor-pointer py-1 px-2">Kapat ×</button>
+          </div>
+          <h3 id="modal-title" class="font-display text-4xl leading-[0.98] text-[#F5F2EB]"></h3>
+          <p id="modal-desc" class="text-sm sm:text-base leading-relaxed text-[#F5F2EB]/80"></p>
+          <dl class="divide-y divide-white/15 text-xs pt-2">
+            <div class="py-2.5 flex justify-between"><dt class="uppercase tracking-[0.14em] text-[#F5F2EB]/55">Malzeme</dt><dd id="modal-mat"></dd></div>
+            <div class="py-2.5 flex justify-between"><dt class="uppercase tracking-[0.14em] text-[#F5F2EB]/55">Hassasiyet</dt><dd id="modal-prec" class="tabular-nums"></dd></div>
+            <div class="py-2.5 flex justify-between"><dt class="uppercase tracking-[0.14em] text-[#F5F2EB]/55">Süreç</dt><dd id="modal-time"></dd></div>
+          </dl>
+        </div>
+        <div>
+          <button type="button" id="modal-inquire-btn" class="border border-[#F5F2EB] px-5 py-3 text-xs uppercase tracking-[0.16em] text-[#F5F2EB] hover:border-[#C29B59] hover:bg-[#C29B59] hover:text-[#141515] transition-colors cursor-pointer">
+            Bu Protokol İçin Randevu İste →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 1. OPTİK BÜYÜTME & MİNERAL RENK GEÇİŞ MOTORU (1× -> 25×) */
+      const root = document.documentElement;
+      const magEl = document.getElementById('optic-mag');
+      const stageEl = document.getElementById('optic-stage');
+      const fillEl = document.getElementById('optic-fill');
+      const markerEl = document.getElementById('optic-marker');
+
+      const bgStops = [
+        { p: 0.00, rgb: [245, 242, 235] }, // #F5F2EB (Mine Fildişi)
+        { p: 0.28, rgb: [223, 219, 210] }, // #DFDBD2 (Traverten)
+        { p: 0.54, rgb: [130, 128, 122] }, // #82807A (Mineral Taş)
+        { p: 0.72, rgb: [46, 48, 47]    }, // #2E302F (Arduvaz)
+        { p: 0.88, rgb: [20, 21, 21]    }, // #141515 (Klinik Siyahı)
+        { p: 1.00, rgb: [20, 21, 21]    }
+      ];
+
+      const fgStops = [
+        { p: 0.00, rgb: [26, 25, 24]    },
+        { p: 0.48, rgb: [24, 23, 22]    },
+        { p: 0.58, rgb: [245, 242, 235] },
+        { p: 1.00, rgb: [245, 242, 235] }
+      ];
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function sample(stops, p) {
+        const c = Math.max(0, Math.min(1, p));
+        for (let i = 0; i < stops.length - 1; i++) {
+          if (c >= stops[i].p && c <= stops[i + 1].p) {
+            const t = (c - stops[i].p) / (stops[i + 1].p - stops[i].p || 1);
+            const e = t * t * (3 - 2 * t);
+            return [
+              Math.round(lerp(stops[i].rgb[0], stops[i + 1].rgb[0], e)),
+              Math.round(lerp(stops[i].rgb[1], stops[i + 1].rgb[1], e)),
+              Math.round(lerp(stops[i].rgb[2], stops[i + 1].rgb[2], e))
+            ];
+          }
+        }
+        return stops[stops.length - 1].rgb;
+      }
+
+      function getStage(mag) {
+        if (mag < 5) return 'İLK BAKIŞ';
+        if (mag < 12) return 'TARAMA';
+        if (mag < 19) return 'MİNE SINIRI';
+        return 'MİKROSKOP';
+      }
+
+      let ticking = false;
+      function updateOptic() {
+        ticking = false;
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const p = h > 0 ? Math.max(0, Math.min(1, window.scrollY / h)) : 0;
+        const mag = Math.round(1 + p * 24);
+
+        const bg = sample(bgStops, p);
+        const fg = sample(fgStops, p);
+
+        root.style.setProperty('--optic-bg', `rgb(${bg[0]}, ${bg[1]}, ${bg[2]})`);
+        root.style.setProperty('--optic-fg', `rgb(${fg[0]}, ${fg[1]}, ${fg[2]})`);
+        root.style.setProperty('--optic-muted', `rgba(${fg[0]}, ${fg[1]}, ${fg[2]}, 0.7)`);
+        root.style.setProperty('--optic-line', `rgba(${fg[0]}, ${fg[1]}, ${fg[2]}, 0.22)`);
+        root.style.setProperty('--optic-surface', `rgba(${fg[0]}, ${fg[1]}, ${fg[2]}, 0.05)`);
+
+        if (magEl) magEl.textContent = `${mag}×`;
+        if (stageEl) stageEl.textContent = getStage(mag);
+        if (fillEl) fillEl.style.height = `${(p * 100).toFixed(2)}%`;
+        if (markerEl) markerEl.style.top = `${(p * 100).toFixed(2)}%`;
+      }
+
+      window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(updateOptic); ticking = true; } }, { passive: true });
+      window.addEventListener('resize', updateOptic, { passive: true });
+      updateOptic();
+
+      /* 2. AKTİF MENÜ & REVEAL */
+      const navLinks = document.querySelectorAll('.nav-link');
+      const secObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const id = e.target.getAttribute('data-section');
+            navLinks.forEach((l) => {
+              const act = l.getAttribute('data-nav') === id;
+              l.classList.toggle('text-optic-fg', act);
+              l.classList.toggle('text-optic-muted', !act);
+              const dot = l.querySelector('.nav-dot');
+              if (dot) { dot.classList.toggle('opacity-100', act); dot.classList.toggle('opacity-0', !act); }
+            });
+          }
+        });
+      }, { rootMargin: '-38% 0px -48% 0px' });
+      document.querySelectorAll('section[data-section]').forEach((s) => secObs.observe(s));
+
+      const revObs = new IntersectionObserver((entries, obs) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal-node').forEach((n) => revObs.observe(n));
+
+      /* 3. MOBİL MENÜ */
+      const mBtn = document.getElementById('mobile-menu-btn');
+      const mMenu = document.getElementById('mobile-menu');
+      const mLbl = document.getElementById('mobile-menu-label');
+      function toggleMobile(close) {
+        const open = close ? false : mMenu.classList.contains('hidden');
+        mMenu.classList.toggle('hidden', !open);
+        mMenu.classList.toggle('flex', open);
+        mBtn.setAttribute('aria-expanded', String(open));
+        mLbl.textContent = open ? 'Kapat' : 'Menü';
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      if (mBtn) mBtn.addEventListener('click', () => toggleMobile(false));
+      document.querySelectorAll('.mobile-nav-link').forEach((l) => l.addEventListener('click', () => toggleMobile(true)));
+
+      /* 4. MATERYAL FİLTRE & MODAL */
+      const worksData = [
+        { plate: 'Levha I · Estetik', title: 'Feldspatik Porselen', desc: 'Laboratuvarda fırça ile katman katman işlenen, ışık geçirgenliği doğal diş minesine en yakın el yapımı porselen lamina.', mat: 'El yapımı feldspatik seramik', prec: '0.3 mm kalınlık', time: '2 klinik seans', img: 'https://images.pexels.com/photos/3845625/pexels-photo-3845625.jpeg?auto=compress&cs=tinysrgb&w=1000' },
+        { plate: 'Levha II · Dijital', title: 'Ağız İçi Prova (Mock-up)', desc: 'Dişlere henüz hiçbir işlem yapılmadan önce, tasarlanan yeni formun geçici bir reçine ile ağız içinde birebir denenmesi.', mat: '3D tarama & geçici kompozit', prec: '20 mikron tarama', time: 'İlk muayenede 45 dk', img: 'https://images.pexels.com/photos/6812521/pexels-photo-6812521.jpeg?auto=compress&cs=tinysrgb&w=1000' },
+        { plate: 'Levha III · Cerrahi', title: 'Kılavuzlu Cerrahi Plağı', desc: '3D tomografi verisiyle kişiye özel üretilen şeffaf rehber plak sayesinde dikişsiz ve milimetrik açıyla implant yerleşimi.', mat: 'Biyouyumlu 3D reçine', prec: '0.1 mm açı hassasiyeti', time: 'Tek seans cerrahi', img: 'https://images.pexels.com/photos/3845729/pexels-photo-3845729.jpeg?auto=compress&cs=tinysrgb&w=1200' }
+      ];
+
+      const fBtns = document.querySelectorAll('.work-filter');
+      const wItems = document.querySelectorAll('.work-item');
+      fBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sel = btn.getAttribute('data-filter');
+          fBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('text-optic-fg', act); b.classList.toggle('font-medium', act); b.classList.toggle('text-optic-muted', !act);
+            const d = b.querySelector('.filter-dot'); if (d) { d.classList.toggle('opacity-100', act); d.classList.toggle('opacity-0', !act); }
+          });
+          wItems.forEach((it) => it.classList.toggle('hidden', !(sel === 'tumu' || it.getAttribute('data-category') === sel)));
+        });
+      });
+
+      const modal = document.getElementById('work-modal');
+      let activeTitle = '';
+      wItems.forEach((it) => {
+        it.addEventListener('click', () => {
+          const w = worksData[parseInt(it.getAttribute('data-work-id'), 10)];
+          if (!w) return;
+          activeTitle = w.title;
+          document.getElementById('modal-img').src = w.img;
+          document.getElementById('modal-plate').textContent = w.plate;
+          document.getElementById('modal-title').textContent = w.title;
+          document.getElementById('modal-desc').textContent = w.desc;
+          document.getElementById('modal-mat').textContent = w.mat;
+          document.getElementById('modal-prec').textContent = w.prec;
+          document.getElementById('modal-time').textContent = w.time;
+          modal.classList.remove('hidden'); modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; }
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+      /* 5. FORM & WHATSAPP BAĞLANTISI */
+      const topicEl = document.getElementById('f-topic');
+      const noteEl = document.getElementById('f-note');
+      const contactSec = document.getElementById('iletisim');
+
+      document.querySelectorAll('.book-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          topicEl.value = btn.getAttribute('data-book-topic');
+          contactSec.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('modal-inquire-btn').addEventListener('click', () => {
+        closeModal();
+        noteEl.value = `"${activeTitle}" hakkında bilgi almak istiyorum.`;
+        contactSec.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      const form = document.getElementById('appointment-form');
+      const formErr = document.getElementById('form-error');
+      const formOk = document.getElementById('form-success');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('f-name').value.trim();
+        const contact = document.getElementById('f-contact').value.trim();
+        const topic = topicEl.value;
+        const date = document.getElementById('f-date').value;
+        const note = noteEl.value.trim();
+
+        if (!name || !contact) {
+          formErr.textContent = 'Lütfen adınızı ve iletişim bilginizi yazın.';
+          formErr.classList.remove('hidden');
+          return;
+        }
+        formErr.classList.add('hidden');
+        document.getElementById('success-name').textContent = name;
+        document.getElementById('success-summary').textContent = `${topic} için randevu isteğiniz alındı. ${contact} üzerinden sizinle iletişime geçeceğiz.`;
+        const wa = encodeURIComponent(`Merhaba MİNE,\nAd: ${name}\nİletişim: ${contact}\nKonu: ${topic}` + (date ? `\nTarih: ${date}` : '') + (note ? `\nNot: ${note}` : ''));
+        document.getElementById('success-wa-link').href = `https://wa.me/905320000000?text=${wa}`;
+        form.classList.add('hidden');
+        formOk.classList.remove('hidden');
+      });
+
+      document.getElementById('form-reset-btn').addEventListener('click', () => {
+        form.reset(); formOk.classList.add('hidden'); form.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
